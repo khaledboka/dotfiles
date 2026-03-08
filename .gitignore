@@ -1,0 +1,4 @@
+# General
+*.log
+*.tmp
+.DS_Store
