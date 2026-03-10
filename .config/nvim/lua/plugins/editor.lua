@@ -41,28 +41,6 @@ return {
             current_line_blame = true,
         },
     },
-
-    -- Fuzzy finder
-    {
-        "ibhagwan/fzf-lua",
-        keys = {
-            {
-                "<leader><space>",
-                function()
-                    Snacks.picker.buffers()
-                end,
-                desc = "Opened Buffers",
-            },
-            -- {
-            --     "<leader>ss",
-            --     function()
-            --         FzfLua.spell_suggest()
-            --     end,
-            --     desc = "Spell Suggest",
-            -- },
-        },
-    },
-
     -- Symbols outline
     {
         "simrat39/symbols-outline.nvim",

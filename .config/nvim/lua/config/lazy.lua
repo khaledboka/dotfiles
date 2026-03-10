@@ -54,6 +54,8 @@ require("lazy").setup({
         { import = "lazyvim.plugins.extras.lang.terraform" },
         -- extra util
         { import = "lazyvim.plugins.extras.util.mini-hipatterns" },
+        -- extra ai
+        { import = "lazyvim.plugins.extras.ai.sidekick" },
         -- import/override with your plugins
         { import = "plugins" },
     },

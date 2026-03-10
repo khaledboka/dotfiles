@@ -17,6 +17,10 @@ vim.keymap.set("n", "<C-p>", function()
     Snacks.dashboard.pick("files", { cwd = LazyVim.root() })
 end, { desc = "Find Files" })
 
+vim.keymap.set("n", "<leader><space>", function()
+    Snacks.picker.buffers()
+end, { desc = "Open Buffer Picker" })
+
 -- Window management
 vim.keymap.set(
     "n",
