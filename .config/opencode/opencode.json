@@ -1,25 +1,41 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
-  "mcp": {
-    "augment-context-engine": {
-      "type": "local",
-      "command": ["auggie", "--mcp", "--mcp-auto-workspace"],
-      "enabled": true
-    }
-  },
-  "provider": {
-    "docker-model": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Docker Model Runner",
-      "options": {
-        "baseURL": "http://localhost:12434/engines/v1"
-      },
-      "models": {
-        "ai/gemma4": {
-          "name": "Gemma 4"
-        }
-      }
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.tfvars": "deny",
+      "*.tfstate": "deny"
+    },
+    "edit": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.tfvars": "deny",
+      "*.tfstate": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.tfvars": "deny",
+      "*.tfstate": "deny"
+    },
+    "grep": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.tfvars": "deny",
+      "*.tfstate": "deny"
+    },
+    "glob": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.tfvars": "deny",
+      "*.tfstate": "deny"
     }
   }
 }
