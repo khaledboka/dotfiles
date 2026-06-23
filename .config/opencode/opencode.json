@@ -2,13 +2,6 @@
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "plan",
   "permission": {
-    "read": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "*.tfvars": "deny",
-      "*.tfstate": "deny"
-    },
     "edit": {
       "*": "allow",
       "*.env": "deny",
@@ -16,26 +9,6 @@
       "*.tfvars": "deny",
       "*.tfstate": "deny"
     },
-    "bash": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "*.tfvars": "deny",
-      "*.tfstate": "deny"
-    },
-    "grep": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "*.tfvars": "deny",
-      "*.tfstate": "deny"
-    },
-    "glob": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "*.tfvars": "deny",
-      "*.tfstate": "deny"
-    }
+    "bash": "ask"
   }
 }
