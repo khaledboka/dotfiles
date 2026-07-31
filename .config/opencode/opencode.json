@@ -6,6 +6,7 @@
       "*": "allow",
       "*.env": "deny",
       "*.env.*": "deny",
+      "*.env.template": "allow",
       "*.tfvars": "deny",
       "*.tfstate": "deny"
     },
