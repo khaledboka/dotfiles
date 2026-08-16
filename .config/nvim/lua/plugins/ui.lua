@@ -25,6 +25,9 @@ return {
             },
             picker = {
                 sources = {
+                    files = {
+                        hidden = true,
+                    },
                     buffers = {
                         current = true, -- don't show current buffer
                         sort_lastused = true,
