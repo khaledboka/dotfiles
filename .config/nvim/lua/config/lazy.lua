@@ -55,7 +55,6 @@ require("lazy").setup({
         -- extra util
         { import = "lazyvim.plugins.extras.util.mini-hipatterns" },
         -- extra ai
-        { import = "lazyvim.plugins.extras.ai.sidekick" },
         { import = "lazyvim.plugins.extras.ai.supermaven" },
         -- import/override with your plugins
         { import = "plugins" },
