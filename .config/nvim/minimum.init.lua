@@ -11,6 +11,4 @@ vim.opt.wrap = false
 
 -- Enable syntax highlighting
 -- Syntax is enabled by default in modern Neovim, but this command explicitly loads default highlighting groups.
-vim.cmd('syntax enable')
-
-
+vim.cmd("syntax enable")

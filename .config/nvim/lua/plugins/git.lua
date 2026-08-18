@@ -1,9 +1,15 @@
-local function git_branches()
-    return vim.fn.systemlist("git for-each-ref --format='%(refname:short)' refs/heads refs/remotes")
+local function get_branches()
+    return vim.fn.systemlist(
+        "git for-each-ref --format='%(refname:short)' refs/heads refs/remotes"
+    )
 end
 
-local function diffview_pr()
-    local branches = git_branches()
+local function diffview_staged()
+    require("diffview").open()
+end
+
+local function diffview_selected_branch()
+    local branches = get_branches()
     if vim.tbl_isempty(branches) then
         return
     end
@@ -16,8 +22,8 @@ local function diffview_pr()
     end)
 end
 
-local function diffview_two()
-    local branches = git_branches()
+local function diffview_branches()
+    local branches = get_branches()
     if vim.tbl_isempty(branches) then
         return
     end
@@ -34,6 +40,25 @@ local function diffview_two()
                 require("diffview").open(base .. "..." .. compare)
             end
         end)
+    end)
+end
+
+local function diffview_commit()
+    local branch = vim.fn.systemlist("git branch --show-current")[1]
+    if not branch or branch == "" then
+        return
+    end
+    local commits = vim.fn.systemlist("git log " .. branch .. " --oneline -30")
+    if vim.tbl_isempty(commits) then
+        return
+    end
+    vim.ui.select(commits, {
+        prompt = "Select commit",
+    }, function(commit)
+        if commit then
+            local hash = commit:match("^%S+")
+            require("diffview").open(hash .. "^!")
+        end
     end)
 end
 
@@ -55,9 +80,8 @@ return {
             {
                 "<leader>gw",
                 function()
-                    local lines = vim.fn.systemlist(
-                        "git worktree list --porcelain"
-                    )
+                    local lines =
+                        vim.fn.systemlist("git worktree list --porcelain")
                     local worktrees = {}
                     for _, line in ipairs(lines) do
                         if line:sub(1, 8) == "worktree" then
@@ -85,19 +109,34 @@ return {
         dependencies = { "nvim-web-devicons" },
         keys = {
             {
-                "<leader>gvd",
-                diffview_pr,
-                desc = "Diff PR (base..compare)",
+                "<leader>gs",
+                diffview_staged,
+                desc = "Diff staged",
             },
             {
-                "<leader>gvb",
-                diffview_two,
+                "<leader>gv",
+                "<Cmd>Git<CR>",
+                desc = "Git Status",
+            },
+            {
+                "<leader>gc",
+                diffview_commit,
+                desc = "Diff commit",
+            },
+            {
+                "<leader>gb",
+                diffview_selected_branch,
+                desc = "Diff vs selected branch",
+            },
+            {
+                "<leader>gt",
+                diffview_branches,
                 desc = "Diff two branches",
             },
             {
-                "<leader>gvs",
-                "<Cmd>DiffviewOpen<CR>",
-                desc = "Diff unstaged + staged",
+                "<leader>gq",
+                "<Cmd>DiffviewClose<CR>",
+                desc = "Close diff",
             },
         },
         opts = {
