@@ -6,6 +6,9 @@ return {
     -- folke/snacks.nvim
     {
         "folke/snacks.nvim",
+        keys = {
+            { "<leader>gs", false }, -- Git Status
+        },
         opts = {
             laztgit = { enabled = true },
             zen = {

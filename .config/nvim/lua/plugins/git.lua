@@ -1,4 +1,4 @@
-local function get_branches()
+local function branches()
     return vim.fn.systemlist(
         "git for-each-ref --format='%(refname:short)' refs/heads refs/remotes"
     )
@@ -9,11 +9,11 @@ local function diffview_staged()
 end
 
 local function diffview_selected_branch()
-    local branches = get_branches()
-    if vim.tbl_isempty(branches) then
+    local refs = branches()
+    if vim.tbl_isempty(refs) then
         return
     end
-    vim.ui.select(branches, {
+    vim.ui.select(refs, {
         prompt = "Select base branch",
     }, function(branch)
         if branch then
@@ -22,18 +22,18 @@ local function diffview_selected_branch()
     end)
 end
 
-local function diffview_branches()
-    local branches = get_branches()
-    if vim.tbl_isempty(branches) then
+local function diffview_two_branches()
+    local refs = branches()
+    if vim.tbl_isempty(refs) then
         return
     end
-    vim.ui.select(branches, {
+    vim.ui.select(refs, {
         prompt = "Select left (base) branch",
     }, function(base)
         if not base then
             return
         end
-        vim.ui.select(branches, {
+        vim.ui.select(refs, {
             prompt = "Select right (compare) branch",
         }, function(compare)
             if compare then
@@ -48,7 +48,9 @@ local function diffview_commit()
     if not branch or branch == "" then
         return
     end
-    local commits = vim.fn.systemlist("git log " .. branch .. " --oneline -30")
+    local commits = vim.fn.systemlist(
+        "git log " .. branch .. " --oneline -30"
+    )
     if vim.tbl_isempty(commits) then
         return
     end
@@ -114,23 +116,18 @@ return {
                 desc = "Diff staged",
             },
             {
-                "<leader>gv",
-                "<Cmd>Git<CR>",
-                desc = "Git Status",
-            },
-            {
                 "<leader>gc",
                 diffview_commit,
                 desc = "Diff commit",
             },
             {
-                "<leader>gb",
+                "<leader>gx",
                 diffview_selected_branch,
                 desc = "Diff vs selected branch",
             },
             {
                 "<leader>gt",
-                diffview_branches,
+                diffview_two_branches,
                 desc = "Diff two branches",
             },
             {
