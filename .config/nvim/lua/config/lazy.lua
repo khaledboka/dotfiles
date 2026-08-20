@@ -25,7 +25,6 @@ require("lazy").setup({
         -- It's recommended to leave version=false for now, since a lot the plugin that support versioning,
         -- have outdated releases, which may break your Neovim install.
         version = false, -- always use the latest git commit
-        -- version = "*", -- try installing the latest stable version for plugins that support semver
     },
     checker = { enabled = true }, -- automatically check for plugin updates
     spec = {
@@ -33,13 +32,10 @@ require("lazy").setup({
         { "LazyVim/LazyVim", import = "lazyvim.plugins" },
         -- extra javascript / typescript
         { import = "lazyvim.plugins.extras.lang.typescript" },
-        -- { import = "lazyvim.plugins.extras.lang.json" },
         { import = "lazyvim.plugins.extras.linting.eslint" },
         { import = "lazyvim.plugins.extras.formatting.prettier" },
         -- coding
         { import = "lazyvim.plugins.extras.coding.mini-surround" },
-        -- python
-        -- { import = "lazyvim.plugins.extras.lang.python" },
         -- extra docker
         { import = "lazyvim.plugins.extras.lang.docker" },
         -- extra java

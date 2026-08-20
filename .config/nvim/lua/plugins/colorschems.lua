@@ -1,11 +1,8 @@
 -- Color schemes and themes
-return {
-    -- kanagawa colorscheme
-    { "rebelot/kanagawa.nvim" },
-    -- dracula colorscheme
-    { "Mofiqul/dracula.nvim" },
-    -- gruvbox colorscheme
-    {
+local themes = {
+    kanagawa = { "rebelot/kanagawa.nvim" },
+    dracula = { "Mofiqul/dracula.nvim" },
+    gruvbox = {
         "ellisonleao/gruvbox.nvim",
         opts = {
             overrides = {
@@ -14,8 +11,7 @@ return {
             transparent_mode = true,
         },
     },
-    -- neovim-ayu
-    {
+    ayu = {
         "Shatur/neovim-ayu",
         config = function()
             require("ayu").setup({
@@ -23,8 +19,7 @@ return {
             })
         end,
     },
-    -- catppuccin
-    {
+    catppuccin = {
         "catppuccin/nvim",
         name = "catppuccin",
         opts = {
@@ -52,8 +47,7 @@ return {
             },
         },
     },
-    -- astrotheme
-    {
+    astrotheme = {
         "AstroNvim/astrotheme",
         opts = {
             style = {
@@ -68,8 +62,7 @@ return {
             },
         },
     },
-    -- material
-    {
+    material = {
         "marko-cerovac/material.nvim",
         plugins = {
             "dap",
@@ -90,8 +83,7 @@ return {
             "which-key",
         },
     },
-    -- github
-    {
+    ["github-theme"] = {
         "projekt0n/github-nvim-theme",
         name = "github-theme",
         opts = {
@@ -105,8 +97,7 @@ return {
             },
         },
     },
-    -- vhs-era
-    {
+    ["vhs-era"] = {
         "mistweaverco/vhs-era-theme.nvim",
         opts = {
             italic_comments = true,
@@ -114,13 +105,18 @@ return {
             hot_reload = false,
         },
     },
-    -- teide
-    {
-        "serhez/teide.nvim",
-        lazy = false,
-        priority = 1000,
-        opts = {
-            transparent = true,
-        },
+}
+
+-- teide is always loaded (used by lualine theme)
+local teide = {
+    "serhez/teide.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+        transparent = true,
     },
 }
+
+-- select the colorscheme at startup via vim.g.colorscheme
+local selected = vim.g.colorscheme or "catppuccin"
+return { themes[selected] or themes.catppuccin, teide }

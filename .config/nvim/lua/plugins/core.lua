@@ -1,14 +1,11 @@
 -- Core plugins: LazyVim, LSP, completion
-local header = require("config.ansi_headers")
-
 return {
     -- LazyVim core
     {
         "LazyVim/LazyVim",
         opts = {
-            -- colorscheme = "github_dark_tritanopia",
-            -- colorscheme = "teide-darker",
-            colorscheme = "catppuccin-mocha",
+            -- select the colorscheme at startup via vim.g.colorscheme
+            colorscheme = vim.g.colorscheme or "catppuccin-mocha",
         },
     },
     -- Completion

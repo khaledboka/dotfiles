@@ -12,7 +12,6 @@ local pyright_server = {
         },
     },
 }
-local ruff_server = {}
 return {
     {
         "neovim/nvim-lspconfig",
@@ -22,7 +21,6 @@ return {
             -- servers configurations
             servers = {
                 pyright = pyright_server,
-                ruff = ruff_server,
                 ["*"] = {
                     keys = {
                         -- override the current search symbol keymap

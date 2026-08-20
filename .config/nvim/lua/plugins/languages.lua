@@ -14,7 +14,6 @@ return {
                 pipenv_path = "/Users/kabdullatif/.virtualenvs/",
             })
         end,
-        enabled = true,
     },
 
     -- Markdown rendering

@@ -87,4 +87,10 @@ M.build_and_ship = [[
                                                                                     ░██        
 
 ]]
+-- select the header at startup via vim.g.dashboard_header
+M.selected = vim.g.dashboard_header or "build_up_more"
+function M.get()
+    return M[M.selected] or M.build_up_more
+end
+
 return M

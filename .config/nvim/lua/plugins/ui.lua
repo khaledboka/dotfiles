@@ -24,7 +24,7 @@ return {
             },
             dashboard = {
                 enabled = true,
-                preset = { header = header.build_up_more },
+                preset = { header = header.get() },
             },
             picker = {
                 sources = {
