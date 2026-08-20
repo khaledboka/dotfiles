@@ -1,0 +1,33 @@
+return {
+    "lewis6991/gitsigns.nvim",
+    config = function(_, opts)
+        require("gitsigns").setup(opts)
+        vim.api.nvim_set_hl(0, "GitSignsCurrentLineBlame", { link = "Comment" })
+    end,
+    keys = {
+        {
+            "<leader>gbl",
+            "<cmd>Gitsigns blame_line<CR>",
+            desc = "Git Blame Current Line",
+        },
+    },
+    opts = {
+        signs = {
+            add = { text = "+" },
+            change = { text = "+" },
+            delete = { text = "_" },
+            topdelete = { text = "‾" },
+            changedelete = { text = "~" },
+            untracked = { text = "┆" },
+        },
+        signs_staged = {
+            add = { text = "+" },
+            change = { text = "+" },
+            delete = { text = "_" },
+            topdelete = { text = "‾" },
+            changedelete = { text = "~" },
+            untracked = { text = "┆" },
+        },
+        current_line_blame = true,
+    },
+}
