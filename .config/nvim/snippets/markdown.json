@@ -1,0 +1,54 @@
+{
+  "ai:plan": {
+    "prefix": "ai:plan",
+    "body": [
+      "action: plan",
+      "summary:",
+      "sub agents:",
+      "skills:",
+      "",
+      "context:",
+      "-",
+      "",
+      "requirments:",
+      "-",
+      "",
+      "rules:",
+      "- plan before acting",
+      "- state the root cause",
+      "- clarify / ask me further to get into context",
+      "- show file paths clearly when working with files.",
+      "- do NOT execute/edit/modify any code/commands yet",
+      "- ask me to (e) execute.",
+      "",
+      "response style:",
+      "- be concise in your responses.",
+      "- use only one of or all of:",
+      "    - lists",
+      "    - tables",
+      "    - code snippets to explain the logical parts"
+    ],
+    "description": "ai agent instruction template"
+  },
+  "ai:plan:simple": {
+    "prefix": "ai:plan:simple",
+    "body": [
+      "action: plan",
+      "summary:",
+      "rules:",
+      "- plan before acting",
+      "- (if necessary) clarify / ask me further to get into context",
+      "- show file paths clearly when working with files.",
+      "- do NOT execute/edit/modify any code/commands yet",
+      "- ask me to (e) execute.",
+      "",
+      "response style:",
+      "- be concise in your responses.",
+      "- use only one of or all of:",
+      "    - lists",
+      "    - tables",
+      "    - code snippets to explain the logical parts"
+    ],
+    "description": "ai agent simple instruction template"
+  }
+}
