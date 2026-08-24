@@ -10,11 +10,12 @@
       "context:",
       "-",
       "",
-      "requirments:",
+      "requirements:",
       "-",
       "",
       "rules:",
       "- plan before acting",
+      "- check if the requirements are already met",
       "- state the root cause",
       "- clarify / ask me further to get into context",
       "- show file paths clearly when working with files.",
@@ -37,6 +38,7 @@
       "summary:",
       "rules:",
       "- plan before acting",
+      "- check if the requirements are already met",
       "- (if necessary) clarify / ask me further to get into context",
       "- show file paths clearly when working with files.",
       "- do NOT execute/edit/modify any code/commands yet",
@@ -50,5 +52,30 @@
       "    - code snippets to explain the logical parts"
     ],
     "description": "ai agent simple instruction template"
+  },
+  "ai:answer": {
+    "prefix": "ai:answer",
+    "body": [
+      "action: user answers",
+      "answers:",
+      "- ",
+      "further requirements:",
+      "- ",
+      "rules:",
+      "- plan before acting",
+      "- check if the requirements are already met",
+      "- (if necessary) clarify / ask me further to get into context",
+      "- show file paths clearly when working with files.",
+      "- do NOT execute/edit/modify any code/commands yet",
+      "- ask me to (e) execute.",
+      "",
+      "response style:",
+      "- be concise in your responses.",
+      "- use only one of or all of:",
+      "    - lists",
+      "    - tables",
+      "    - code snippets to explain the logical parts"
+    ],
+    "description": "ai agent simple answers template"
   }
 }
