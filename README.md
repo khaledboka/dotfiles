@@ -12,4 +12,5 @@ Personal configuration files for terminal and development tooling.
 | `.config/lazygit/`   | Lazygit config + side-by-side diff helper |
 | `.config/nvim/`      | Neovim config (LazyVim)                   |
 | `.config/tmux.conf`  | Tmux config                               |
+| `.config/ghostty/`   | Ghostty terminal emulator config          |
 | `.config/opencode/`  | opencode AI CLI config                    |
