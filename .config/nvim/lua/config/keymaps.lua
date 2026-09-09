@@ -1,6 +1,7 @@
 -- Keymaps are automatically loaded on the VeryLazy event
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
+local utils = require("config.utils")
 
 -- File operations
 vim.keymap.set("n", "<leader>r", function()
@@ -49,7 +50,7 @@ vim.keymap.set(
 
 -- Buffer operations
 vim.keymap.set("n", "<leader>bl", function()
-    ShowAndCopyPath()
+    utils.show_and_copy_path()
 end, { desc = "Copy buffer path" })
 
 vim.keymap.set(
@@ -59,8 +60,21 @@ vim.keymap.set(
     { desc = "Refresh all buffers" }
 )
 
-function ShowAndCopyPath()
-    local filepath = vim.fn.expand("%:p")
-    vim.fn.setreg("+", filepath)
-    vim.notify("Copied: " .. filepath, vim.log.levels.INFO)
-end
+vim.keymap.set("n", "<leader>ct", utils.check_checkbox, {
+    desc = "Check checkbox - [ ] -> - [x]",
+})
+vim.keymap.set("v", "<leader>ct", utils.check_checkbox_visual, {
+    desc = "Check checkbox (visual)",
+})
+vim.keymap.set("n", "<leader>cf", utils.uncheck_checkbox, {
+    desc = "Uncheck checkbox - [x] -> - [ ]",
+})
+vim.keymap.set("v", "<leader>cf", utils.uncheck_checkbox_visual, {
+    desc = "Uncheck checkbox (visual)",
+})
+vim.keymap.set("n", "<leader>cx", utils.toggle_checkbox, {
+    desc = "Toggle checkbox - [ ] <-> - [x]",
+})
+vim.keymap.set("v", "<leader>cx", utils.toggle_checkbox_visual, {
+    desc = "Toggle checkbox (visual)",
+})
