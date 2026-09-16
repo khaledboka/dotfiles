@@ -59,22 +59,3 @@ vim.keymap.set(
     "<Cmd>bufdo e!<CR>",
     { desc = "Refresh all buffers" }
 )
-
-vim.keymap.set("n", "<leader>ct", utils.check_checkbox, {
-    desc = "Check checkbox - [ ] -> - [x]",
-})
-vim.keymap.set("v", "<leader>ct", utils.check_checkbox_visual, {
-    desc = "Check checkbox (visual)",
-})
-vim.keymap.set("n", "<leader>cf", utils.uncheck_checkbox, {
-    desc = "Uncheck checkbox - [x] -> - [ ]",
-})
-vim.keymap.set("v", "<leader>cf", utils.uncheck_checkbox_visual, {
-    desc = "Uncheck checkbox (visual)",
-})
-vim.keymap.set("n", "<leader>cx", utils.toggle_checkbox, {
-    desc = "Toggle checkbox - [ ] <-> - [x]",
-})
-vim.keymap.set("v", "<leader>cx", utils.toggle_checkbox_visual, {
-    desc = "Toggle checkbox (visual)",
-})
