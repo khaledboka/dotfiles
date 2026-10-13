@@ -5,9 +5,6 @@ return {
         columns = {
             "icon",
         },
-        win_options = {
-            spell = true,
-        },
         view_options = {
             show_hidden = true,
         },
