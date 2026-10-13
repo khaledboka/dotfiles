@@ -1,4 +1,5 @@
 theme = GitHub Dark
 background-opacity = 0.9
-window-decoration = none
 macos-titlebar-style = hidden
+# set to none to disable window buttons and decorations
+# window-decoration = none
