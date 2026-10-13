@@ -3,7 +3,7 @@ return {
     opts = {
         options = {
             section_separators = { left = "", right = "" },
-            theme = "teide",
+            theme = "auto",
         },
     },
 }
