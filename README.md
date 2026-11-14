@@ -14,3 +14,4 @@ Personal configuration files for terminal and development tooling.
 | `.config/tmux.conf`  | Tmux config                               |
 | `.config/ghostty/`   | Ghostty terminal emulator config          |
 | `.config/opencode/`  | opencode AI CLI config                    |
+| `wsl/`               | WSL installers, config scripts, docs and state tracking |
