@@ -1,4 +1,4 @@
-# WSL bash integration managed by dotfiles/wsl/configure/bash.sh.
+# WSL bash integration managed by setup/wsl/configure/bash.sh.
 # Sourced from ~/.bashrc through a managed block.
 # Keep machine-specific secrets in ~/.config/dotfiles/secrets.bash (mode 600).
 
