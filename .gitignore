@@ -4,4 +4,4 @@
 .DS_Store
 
 # Installer runtime state
-wsl/state.json
+setup/wsl/install/state.json
