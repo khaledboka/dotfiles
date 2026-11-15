@@ -6,7 +6,7 @@ Target: Windows + WSL2, Ubuntu 26.04.
 **Homebrew selection:** all top-level packages are selected, with three scope overrides:
 
 - **Python:** only `python@3.14` and `uv`; every other Python row is intentionally skipped.
-- **Java:** `openjdk` 26 is skipped; `openjdk@17` is selected for `jdtls`.
+- **Java:** `openjdk` 26 is skipped; `openjdk@21` runs `jdtls` and `openjdk@17` is kept as a project runtime.
 - **Infrastructure:** deferred entirely at this stage.
 
 **Application selection:** only WezTerm is selected at this stage; the remaining apps are unchecked or deferred.
@@ -26,7 +26,7 @@ Versions below are what the Mac currently has. They do not need to match on WSL:
 
 | Keep | Package    | Brew version | Notes                                                                                 |
 | :--: | ---------- | ------------ | ------------------------------------------------------------------------------------- |
-| [x]  | `neovim`   | 0.12.4       | LazyVim config. Needs `ripgrep`, `fd`, `gcc`, `make`, `unzip`; `jdtls` needs JDK 17+. |
+| [x]  | `neovim`   | 0.12.4       | LazyVim config. Needs `ripgrep`, `fd`, `gcc`, `make`, `unzip`; `jdtls` needs JDK 21+. |
 | [x]  | `fzf`      | 0.73.1       | Repo config passes `--tmux center`, so this needs tmux + fzf >= 0.53.                 |
 | [x]  | `lazygit`  | 0.62.2       | `.tmux.conf` binds `G` to lazygit.                                                    |
 | [x]  | `tmux`     | 3.7b         | Config loads TPM plugins and uses `bc` for its version check.                         |
@@ -88,8 +88,8 @@ Versions below are what the Mac currently has. They do not need to match on WSL:
 | [x]  | `rbenv`         | 1.3.2                          | Ruby version manager.                                                 |
 | [x]  | `ruby-build`    | 20260616                       | Build definitions for rbenv.                                          |
 | [x]  | `ruby@2.7`      | 2.7.8_1                        | Old Ruby; only if a project pins 2.7.                                 |
-| [ ]  | `openjdk`       | 26.0.1                         | JDK 26; jdtls works with 17+, but an LTS JDK is safer.                |
-| [x]  | `openjdk@17`    | 17.0.20.1                      | JDK 17 LTS; recommended for jdtls.                                    |
+| [ ]  | `openjdk`       | 26.0.1                         | JDK 26; skipped. jdtls needs 21+; install `openjdk-21-jdk` on WSL.   |
+| [x]  | `openjdk@17`    | 17.0.20.1                      | JDK 17 LTS; project runtime. jdtls itself needs 21+.                  |
 | [x]  | `maven`         | 3.9.16                         | Java build tool.                                                      |
 | [x]  | `gts`           | 0.7.6_3                        | Google TypeScript Style.                                              |
 | [x]  | `golangci-lint` | 2.12.2                         | Go linter.                                                            |
@@ -480,8 +480,7 @@ zoxide
 
 The installers and docs are implemented:
 
-1. Read [`README.md`](../README.md) for installation usage.
-2. See [`SCRIPTS.md`](SCRIPTS.md) for the installer reference.
-3. Run `./wsl/scripts/install-all.sh --dry-run`, then `./wsl/scripts/install-all.sh`.
-4. Apply configurations manually with `./wsl/configure/all.sh`; see [`CONFIGS.md`](CONFIGS.md).
-5. Keep the application table as the Windows-side checklist (winget/manual); GUI apps are not installed by the WSL scripts.
+1. Read [`wsl.md`](wsl.md) for installation and configuration usage.
+2. Run `./setup/wsl/install/install-all.sh --dry-run`, then `./setup/wsl/install/install-all.sh`.
+3. Apply configurations with `./setup/wsl/configure/all.sh`.
+4. Keep the application table as the Windows-side checklist (winget/manual); GUI apps are not installed by the WSL scripts.
