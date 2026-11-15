@@ -1,14 +1,6 @@
 return {
     "linux-cultist/venv-selector.nvim",
-    dependencies = {
-        "neovim/nvim-lspconfig",
-        "mfussenegger/nvim-dap",
-        "mfussenegger/nvim-dap-python",
-    },
-    lazy = true,
-    config = function()
-        require("venv-selector").setup({
-            pipenv_path = "/Users/kabdullatif/.virtualenvs/",
-        })
-    end,
+    -- LazyVim's python extra already provides the command, keymaps and
+    -- options. On Linux the defaults search ~/.virtualenvs and
+    -- ~/.local/share/virtualenvs, so no path override is needed.
 }

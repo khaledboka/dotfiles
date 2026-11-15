@@ -7,7 +7,8 @@ return {
     },
     opts = {
         image = {
-            enabled = true,
+            -- WSL terminals don't expose kitty/wezterm/ghostty to Linux.
+            enabled = vim.env.WSL_DISTRO_NAME == nil,
             doc = {
                 enabled = true,
                 inline = true,
